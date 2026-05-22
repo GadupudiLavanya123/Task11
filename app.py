@@ -4,7 +4,6 @@ from phonenumbers import geocoder
 
 st.set_page_config(
     page_title="Phone Number with Country Code",
-    page_icon="📱",
     layout="centered"
 )
 
@@ -123,10 +122,8 @@ def validate_phone(phone_number, country):
         return {"valid": False, "message": "Could not parse this number. Please check and try again.", "details": None}
 
 
-# =============================================
-# UI
-# =============================================
 
+# UI
 st.title("📱 Phone Number with Country Code")
 st.divider()
 
@@ -162,7 +159,7 @@ if digit_count > 0:
     progress = min(digit_count / required_digits, 1.0)
     st.progress(progress, text=f"{digit_count} / {required_digits} digits entered")
 
-# ── BUTTONS ──
+# BUTTONS 
 col1, col2 = st.columns([3, 1])
 
 with col1:
@@ -177,7 +174,7 @@ with col2:
     if st.button("Clear", use_container_width=True):
         st.rerun()
 
-# ── RESULT ──
+# RESULT 
 if validate_clicked:
     # Now validation happens here — button click always works
     result = validate_phone(phone_input, selected_country)
